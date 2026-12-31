@@ -1,0 +1,22 @@
+
+Requirements
+
+1. Generate Sample Input (createSampleLogs):
+	• Create a file named app.log (overwrite if it already exists) and write the following sample log lines to it using try-with-resources:text
+2026-12-31 08:01:12 | INFO  | UserService | User login successful: user101
+2026-12-31 08:02:45 | WARN  | PaymentService | Slow response time: 1450ms
+2026-12-31 08:03:10 | ERROR | PaymentService | Transaction failed: Insufficient funds
+2026-12-31 08:05:00 | INFO  | OrderService | Order #5521 placed
+2026-12-31 08:06:33 | ERROR | DatabaseService | Connection timeout after 5000ms
+2026-12-31 08:08:19 | ERROR | AuthService | Invalid token signature
+Use code with caution.
+2. Parse & Filter Logs (generateErrorReport):
+	• Read app.log line by line using BufferedReader (or Files.newBufferedReader).
+	• Parse each line by splitting on | (remember to .trim() each part!).
+	• Count the total number of INFO, WARN, and ERROR entries.
+	• Write only the ERROR entries to a new file named error_report.txt in a cleaner format: [Timestamp] ServiceName - Message.
+3. Append Summary Footer (appendSummary):
+	• Open error_report.txt in append mode (do not overwrite the error lines you just wrote!).
+	• Append a summary block at the bottom showing total lines processed and the count of each log level.
+4. Verify Output (printReport):
+	• Read error_report.txt back and print its contents to the console so you can verify the final file.
